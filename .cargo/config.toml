@@ -1,0 +1,8 @@
+[build]
+rustflags = ["-D", "warnings"]
+# tmp/ is gitignored, so a fresh clone has none: make it first (mkdir -p tmp), then the sandbox can write it and a first build never has to create a top-level dir
+target-dir = "tmp/target"
+
+[env]
+# xcrun's cache goes in tmp/ too: the sandbox can't write the default one, so builds warned `couldn't create cache file` and re-ran xcodebuild uncached
+xcrun_db = { value = "tmp/xcrun_db", relative = true }

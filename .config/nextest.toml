@@ -1,0 +1,17 @@
+# the release gate's profile: bound every test so a hang is named and killed, not awaited
+[profile.ci]
+slow-timeout   = { period = "30s", terminate-after = 4 }
+fail-fast      = false
+failure-output = "immediate-final"
+
+# The two release-gate profiles PARTITION the tests (docs/testing.md): outside holds every test that
+# binds a TCP listener (the sandbox refuses it: "Operation not permitted"); inside holds the rest.
+# A test runs outside the sandbox when it lives in the tests/remote_netproxy.rs binary, or its function is
+# named outside_* (a unit test in src/tests.rs, or a test in tests/bin.rs). The inside filter is the exact complement.
+[profile.inside]
+inherits       = "ci"
+default-filter = "not (binary(remote_netproxy) | test(/(^|::)outside_[^:]*$/))"
+
+[profile.outside]
+inherits       = "ci"
+default-filter = "binary(remote_netproxy) | test(/(^|::)outside_[^:]*$/)"

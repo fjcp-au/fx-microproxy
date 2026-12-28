@@ -1,0 +1,39 @@
+[workspace]
+resolver = "2"
+
+members = [
+    "crates/microproxy",
+]
+
+
+[workspace.package]
+rust-version = "1.87"
+edition      = "2021"
+version      = "1.70.0"
+license      = "MIT"
+repository   = "https://github.com/fjcp-au/fx-microproxy"
+
+
+[workspace.dependencies]
+# the shared crates are fx-microprotocol's, all pinned to the one release tag of its repo (a sibling repo in fx-agents/)
+microprotocol         = { git = "file:///Users/felix/Development/fx-agents/fx-microprotocol", tag = "v8.59.2" }
+microprotocol-util    = { git = "file:///Users/felix/Development/fx-agents/fx-microprotocol", tag = "v8.59.2" }
+microprotocol-sandbox = { git = "file:///Users/felix/Development/fx-agents/fx-microprotocol", tag = "v8.59.2" }
+microprotocol-log     = { git = "file:///Users/felix/Development/fx-agents/fx-microprotocol", tag = "v8.59.2" }
+
+serde_json    = { version = "1", features = ["preserve_order"] }
+libc          = "0.2"
+tracing       = "0.1"
+
+
+# Less debug info keeps the cargo cache small; backtraces keep file and line.
+[profile.dev]
+debug = "line-tables-only"
+
+[profile.dev.package."*"]
+debug = false
+
+
+[profile.release]
+lto   = "thin"
+strip = true

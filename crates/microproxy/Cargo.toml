@@ -1,0 +1,23 @@
+[package]
+name        = "microproxy"
+description = "fx-microproxy: the session proxy for fx-microharness's sandboxed and unsandboxed children"
+version.workspace      = true
+edition.workspace      = true
+rust-version.workspace = true
+license.workspace      = true
+
+[lib]
+path = "src/lib.rs"
+
+[[bin]]
+name = "fx-microproxy"
+path = "src/main.rs"
+
+[dependencies]
+microprotocol         = { workspace = true }
+microprotocol-util    = { workspace = true }
+microprotocol-sandbox = { workspace = true }
+microprotocol-log     = { workspace = true }
+tracing               = { workspace = true }
+serde_json            = { workspace = true }
+libc                  = { workspace = true }

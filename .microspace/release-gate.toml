@@ -1,0 +1,10 @@
+# The release gate's facts for this repo; the script is the global release-gate unsafe script; inside runs inside the sandbox, outside outside it
+min-lines        = 95
+untracked        = true
+workspace-wide   = []
+unowned-changes  = "all"
+no-test-prefixes = [".microspace/", "docs/", "tmp/", ".git/"]
+no-test-suffixes = [".md", ".svg", ".png"]
+inside-profile   = "inside"
+outside-profile  = "outside"
+quick-args       = ["--show-progress=none"]
